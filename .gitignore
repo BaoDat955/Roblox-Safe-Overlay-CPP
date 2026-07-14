@@ -1,0 +1,11 @@
+﻿.vs/
+out/
+build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+*.exe
+*.pdb
+*.obj
+*.ilk
+overlay_config.ini
