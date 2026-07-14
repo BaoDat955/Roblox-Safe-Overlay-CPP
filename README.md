@@ -107,3 +107,27 @@ Git is required because CMake automatically downloads raylib during the first co
 
 ```text
 File → Open → Folder
+
+
+
+
+
+
+
+
+
+
+## Project Story
+
+This is my first C++ project.
+
+It was created through a combination of hands-on work, command-line tools,
+Visual Studio, debugging, research, and guidance from AI.
+
+AI helped me understand the project structure, generate an initial prototype,
+read compiler errors, and find possible solutions. I personally followed the
+build process, tested the program, fixed setup problems, published the project,
+and learned from each error along the way.
+
+Thank you to everyone who takes the time to view, test, or provide feedback
+on this project.
