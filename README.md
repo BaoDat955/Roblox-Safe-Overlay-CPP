@@ -1,92 +1,109 @@
 # Roblox Safe Overlay V2
 
-V2 được làm lại để gọn hơn và dễ thoát hơn.
+Roblox Safe Overlay V2 is a lightweight and customizable Windows overlay created with C++, raylib, CMake, and the Win32 API.
 
-## Điểm khác với bản cũ
+This is my first C++ project. I created it while learning how to use AI as a programming tutor and development assistant.
 
-- Mặc định chỉ hiện một bảng nhỏ ở góc trên bên phải.
-- Không vẽ particles trên toàn màn hình.
-- Ẩn khỏi taskbar và Alt+Tab bằng kiểu cửa sổ tool window.
-- Có biểu tượng ở khay hệ thống.
-- Nhấn chuột phải biểu tượng khay để:
-  - Show/Hide overlay
-  - Settings
-  - Exit
-- Có bảng Settings trong overlay.
-- Bật/tắt riêng:
-  - Đồng hồ
-  - FPS của overlay
-  - CPU/RAM/Pin
-  - Hiển thị phím
-  - Thời lượng phiên
-  - Shader
-  - Theo cửa sổ Roblox
-- Chỉnh:
-  - Theme
-  - Opacity
-  - Scale
-  - 4 góc màn hình
-  - Kéo thả vị trí tự do
-- Tự lưu vào `overlay_config.ini` cạnh file `.exe`.
-- Không có console đen khi chạy bản Release/Debug bằng MSVC.
-- Không inject DLL, không đọc bộ nhớ Roblox, không ESP/aimbot.
+The project helped me practice:
 
-## Phím nóng
+- Working with multiple `.cpp` and `.h` files
+- Using Visual Studio and CMake
+- Adding an external library with CMake FetchContent
+- Reading compiler and linker errors
+- Debugging Windows-specific problems
+- Creating transparent and click-through windows
+- Using basic shaders
+- Saving user configuration
+- Publishing a project with Git and GitHub
 
-| Phím | Chức năng |
+## Features
+
+- Small and lightweight overlay panel
+- Transparent click-through window
+- Automatic Roblox window detection
+- Follows the Roblox window position and size
+- Animated aurora shader
+- Multiple color themes
+- Adjustable opacity and scale
+- Custom overlay positioning
+- Four corner position presets
+- Drag-and-drop positioning mode
+- System tray icon
+- Settings menu
+- Automatic configuration saving
+- Clock display
+- Overlay FPS display
+- CPU usage display
+- RAM usage display
+- Battery information
+- Keyboard and mouse input display
+- Session timer
+
+## Important Note About FPS
+
+The FPS counter displays the frame rate of the overlay itself.
+
+It does not read or display the real Roblox FPS because this project does not access Roblox memory or internal game data.
+
+## Safety
+
+This project is designed as a safe external overlay.
+
+It does not:
+
+- Inject DLL files into Roblox
+- Read or write Roblox memory
+- Modify Roblox files
+- Provide ESP
+- Provide aimbot
+- Provide automation or autofarming
+- Execute Roblox scripts
+- Bypass anti-cheat systems
+- Access player positions or game data
+
+The overlay only creates a transparent Windows window above Roblox.
+
+## Hotkeys
+
+| Key | Action |
 |---|---|
-| `F7` | Mở khóa/kéo bảng rồi khóa lại |
-| `F8` | Mở/đóng Settings |
-| `F9` | Ẩn/hiện overlay |
-| `F10` | Đổi theme nhanh |
-| `F11` | Bật/tắt bám cửa sổ Roblox |
-| `F12` | Thoát hoàn toàn |
-| `Esc` | Đóng Settings hoặc hủy chế độ kéo |
+| `F7` | Unlock the overlay position, drag it, and lock it again |
+| `F8` | Open or close the Settings menu |
+| `F9` | Show or hide the overlay |
+| `F10` | Switch to the next color theme |
+| `F11` | Enable or disable Roblox window tracking |
+| `F12` | Exit the application completely |
+| `Esc` | Close Settings or cancel position editing |
 
-## Build bằng Visual Studio
+## System Tray
 
-1. Giải nén project.
-2. Trong Visual Studio:
-   - `File → Open → Folder`
-   - Chọn đúng thư mục chứa `CMakeLists.txt`.
-3. Chờ CMake generation hoàn tất.
-4. Chọn `Build → Build All`.
-5. Trong `Select Startup Item`, chọn:
-   - `RobloxSafeOverlayV2.exe`
-6. Nhấn `Ctrl + F5`.
+The overlay creates an icon in the Windows system tray.
 
-CMake sẽ tải raylib ở lần build đầu, nên Git for Windows cần được cài.
+Right-click the tray icon to access:
 
-## File exe
+- Show or hide the overlay
+- Open Settings
+- Exit the application
 
-Bản Debug thường nằm ở:
+If the icon is not immediately visible, click the `^` button near the Windows clock.
 
-```text
-out\build\x64-Debug\RobloxSafeOverlayV2.exe
-```
+## Requirements
 
-Bản Release thường nằm ở:
+- Windows 10 or Windows 11
+- Visual Studio 2022
+- Desktop development with C++ workload
+- C++ CMake tools for Windows
+- Windows SDK
+- Git for Windows
+- Internet connection during the first build
 
-```text
-out\build\x64-Release\RobloxSafeOverlayV2.exe
-```
+Git is required because CMake automatically downloads raylib during the first configuration.
 
-Thư mục `shaders` sẽ được chép tự động cạnh file `.exe`.
+## Building With Visual Studio
 
-Khi mang sang thư mục khác, giữ cấu trúc:
+1. Download or clone this repository.
+2. Open Visual Studio.
+3. Select:
 
 ```text
-RobloxSafeOverlayV2.exe
-shaders/
-    aurora.fs
-```
-
-## Chạy với Roblox
-
-1. Mở Roblox ở Windowed hoặc Borderless.
-2. Chạy `RobloxSafeOverlayV2.exe`.
-3. Chấm trạng thái chuyển xanh và hiện `ATTACHED` khi tìm thấy Roblox.
-4. Nhấn `F8` để chỉnh giao diện.
-5. Nhấn `F12` hoặc dùng biểu tượng khay hệ thống để thoát.
-
-Overlay chỉ nằm phía trên Roblox. Nó không chạy bên trong, không thay đổi dữ liệu game và không đọc thông tin nhân vật.
+File → Open → Folder
