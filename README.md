@@ -103,10 +103,10 @@ Git is required because CMake automatically downloads raylib during the first co
 
 1. Download or clone this repository.
 2. Open Visual Studio.
-3. Select:
+3. Select: File → Open → Folder
 
 ```text
-File → Open → Folder
+
 
 
 
